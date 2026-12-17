@@ -1,0 +1,2 @@
+- I used WindSurf VS code autocomplete it helped me with prints
+- I used Qwen to debug scan in library
