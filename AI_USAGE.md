@@ -1,2 +1,3 @@
 - I used WindSurf VS code autocomplete it helped me with prints
 - I used Qwen to debug scan in library
+- I asked Qwen because i didnt know how to print shape type in shapes
