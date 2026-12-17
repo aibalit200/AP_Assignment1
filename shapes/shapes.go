@@ -15,33 +15,33 @@ type Rectangle struct {
 	Height float64
 }
 
-func (rectangle Rectangle) Area() float64 {
-	return rectangle.Width * rectangle.Height
+func (r Rectangle) Area() float64 {
+	return r.Width * r.Height
 }
-func (rectangle Rectangle) Perimeter() float64 {
-	return 2 * (rectangle.Width + rectangle.Height)
+func (r Rectangle) Perimeter() float64 {
+	return 2 * (r.Width + r.Height)
 }
 
 type Circle struct {
 	Radius float64
 }
 
-func (circle Circle) Area() float64 {
-	return math.Pi * circle.Radius * circle.Radius
+func (c Circle) Area() float64 {
+	return math.Pi * c.Radius * c.Radius
 }
-func (circle Circle) Perimeter() float64 {
-	return 2 * math.Pi * circle.Radius
+func (c Circle) Perimeter() float64 {
+	return 2 * math.Pi * c.Radius
 }
 
 type Square struct {
 	Side float64
 }
 
-func (square Square) Area() float64 {
-	return square.Side * square.Side
+func (s Square) Area() float64 {
+	return s.Side * s.Side
 }
-func (square Square) Perimeter() float64 {
-	return 4 * square.Side
+func (s Square) Perimeter() float64 {
+	return 4 * s.Side
 }
 
 type Triangle struct {
@@ -50,12 +50,12 @@ type Triangle struct {
 	SideC float64
 }
 
-func (triangle Triangle) Area() float64 {
-	s := (triangle.SideA + triangle.SideB + triangle.SideC) / 2
-	return math.Sqrt(s * (s - triangle.SideA) * (s - triangle.SideB) * (s - triangle.SideC))
+func (t Triangle) Area() float64 {
+	s := (t.SideA + t.SideB + t.SideC) / 2
+	return math.Sqrt(s * (s - t.SideA) * (s - t.SideB) * (s - t.SideC))
 }
-func (triangle Triangle) Perimeter() float64 {
-	return triangle.SideA + triangle.SideB + triangle.SideC
+func (t Triangle) Perimeter() float64 {
+	return t.SideA + t.SideB + t.SideC
 }
 
 func ShapeMenu() {
