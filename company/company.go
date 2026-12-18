@@ -13,10 +13,12 @@ type FullTimeEmployee struct {
 	Id            uint64
 	Name          string
 	MonthlySalary float64
+	TotalPay      float64
 }
 
 func (e FullTimeEmployee) GetDetails() string {
-	return fmt.Sprintf("Full-Time Employee: ID: %v, Name: %v, Monthly Salary: %v", e.Id, e.Name, e.MonthlySalary)
+	TotalPay := e.MonthlySalary * 12
+	return fmt.Sprintf("Full-Time Employee: ID: %v, Name: %v, Monthly Salary: %v, Total Pay: %v", e.Id, e.Name, e.MonthlySalary, TotalPay)
 }
 
 type PartTimeEmployee struct {
@@ -27,7 +29,8 @@ type PartTimeEmployee struct {
 }
 
 func (e PartTimeEmployee) GetDetails() string {
-	return fmt.Sprintf("Part-Time Employee: ID: %v, Name: %v, Hourly Rate: %v, Hours Worked: %v", e.Id, e.Name, e.HourlyRate, e.HoursWorked)
+	TotalPay := e.HourlyRate * e.HoursWorked
+	return fmt.Sprintf("Part-Time Employee: ID: %v, Name: %v, Hourly Rate: %v, Hours Worked: %v, Total Pay: %v", e.Id, e.Name, e.HourlyRate, e.HoursWorked, TotalPay)
 }
 
 type Company struct {
@@ -77,15 +80,27 @@ func CompanyMenu() {
 			var name string
 			var fullTime int
 			fmt.Print("Enter Employee ID: ")
-			fmt.Scanln(&id)
+			if _, err := fmt.Scanln(&id); err != nil {
+				fmt.Println("Invalid ID")
+				continue
+			}
 			fmt.Print("Enter Employee Name: ")
-			fmt.Scanln(&name)
+			if _, err := fmt.Scanln(&name); err != nil {
+				fmt.Println("Invalid name")
+				continue
+			}
 			fmt.Print("Enter if the employee is full-time (1-yes, 0-no): ")
-			fmt.Scanln(&fullTime)
+			if _, err := fmt.Scanln(&fullTime); err != nil {
+				fmt.Println("Invalid choice")
+				continue
+			}
 			if fullTime == 1 {
 				var monthlySalary float64
 				fmt.Print("Enter Monthly Salary: ")
-				fmt.Scanln(&monthlySalary)
+				if _, err := fmt.Scanln(&monthlySalary); err != nil {
+					fmt.Println("Invalid salary")
+					continue
+				}
 				employee := FullTimeEmployee{Id: id, Name: name, MonthlySalary: monthlySalary}
 				err := company.AddEmployee(id, employee)
 				if err != nil {
@@ -94,9 +109,15 @@ func CompanyMenu() {
 			} else {
 				var hourlyRate, hoursWorked float64
 				fmt.Print("Enter Hourly Rate: ")
-				fmt.Scanln(&hourlyRate)
+				if _, err := fmt.Scanln(&hourlyRate); err != nil {
+					fmt.Println("Invalid hourly rate")
+					continue
+				}
 				fmt.Print("Enter Hours Worked: ")
-				fmt.Scanln(&hoursWorked)
+				if _, err := fmt.Scanln(&hoursWorked); err != nil {
+					fmt.Println("Invalid hours worked")
+					continue
+				}
 				employee := PartTimeEmployee{Id: id, Name: name, HourlyRate: hourlyRate, HoursWorked: hoursWorked}
 				err := company.AddEmployee(id, employee)
 				if err != nil {
