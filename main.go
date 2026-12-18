@@ -3,13 +3,14 @@ package main
 import (
 	"fmt"
 
+	"github.com/aibalit200/AP_Assignment1/company"
 	"github.com/aibalit200/AP_Assignment1/library"
 	"github.com/aibalit200/AP_Assignment1/shapes"
 )
 
 func main() {
 	for {
-		fmt.Println("1.to run the library menu; \n2.to run the shape menu; \n0.to exit")
+		fmt.Println("1.to run the library menu; \n2.to run the shape menu; \n3.to run the company menu; \n0.to exit")
 		var input int
 		fmt.Scanln(&input)
 		switch input {
@@ -17,6 +18,8 @@ func main() {
 			library.LibraryMenu()
 		case 2:
 			shapes.ShapeMenu()
+		case 3:
+			company.CompanyMenu()
 		case 0:
 			fmt.Println("Exiting the program.")
 			return

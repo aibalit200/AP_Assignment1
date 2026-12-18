@@ -69,7 +69,7 @@ func ShapeMenu() {
 	for _, shape := range shapes {
 		fmt.Printf("%#v\n", shape) // didnt know how to print shape type so i asked ai
 		fmt.Println("Area:", shape.Area())
-		fmt.Println("Perimeter:", shape.Perimeter())
+		fmt.Println("Perimeter:", shape.Perimeter(), "\n")
 	}
 
 }

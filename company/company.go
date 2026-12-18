@@ -1,0 +1,126 @@
+package company
+
+import (
+	"errors"
+	"fmt"
+)
+
+type Employee interface {
+	GetDetails() string
+}
+
+type FullTimeEmployee struct {
+	Id            uint64
+	Name          string
+	MonthlySalary float64
+}
+
+func (e FullTimeEmployee) GetDetails() string {
+	return fmt.Sprintf("Full-Time Employee: ID: %v, Name: %v, Monthly Salary: %v", e.Id, e.Name, e.MonthlySalary)
+}
+
+type PartTimeEmployee struct {
+	Id          uint64
+	Name        string
+	HourlyRate  float64
+	HoursWorked float64
+}
+
+func (e PartTimeEmployee) GetDetails() string {
+	return fmt.Sprintf("Part-Time Employee: ID: %v, Name: %v, Hourly Rate: %v, Hours Worked: %v", e.Id, e.Name, e.HourlyRate, e.HoursWorked)
+}
+
+type Company struct {
+	employees map[uint64]Employee
+}
+
+func NewCompany() *Company {
+	return &Company{
+		employees: make(map[uint64]Employee),
+	}
+}
+
+func (c *Company) AddEmployee(id uint64, e Employee) error {
+	if _, exists := c.employees[id]; exists {
+		return errors.New("employee already exists")
+	}
+	c.employees[id] = e
+	return nil
+}
+
+func (c *Company) RemoveEmployee(id uint64) error {
+	if _, exists := c.employees[id]; !exists {
+		return errors.New("employee does not exist")
+	}
+	delete(c.employees, id)
+	return nil
+}
+
+func (c *Company) ListEmployees() []Employee {
+	employeeList := []Employee{}
+	for _, employee := range c.employees {
+		employeeList = append(employeeList, employee)
+	}
+	return employeeList
+}
+
+func CompanyMenu() {
+	company := NewCompany()
+	for {
+		fmt.Println("\nCompany Menu: 1.Add Employee; 2.Remove Employee; 3.List Employees; 0.Exit.")
+		var input int
+		fmt.Print("Enter your choice: ")
+		fmt.Scanln(&input)
+		switch input {
+		case 1:
+			var id uint64
+			var name string
+			var fullTime int
+			fmt.Print("Enter Employee ID: ")
+			fmt.Scanln(&id)
+			fmt.Print("Enter Employee Name: ")
+			fmt.Scanln(&name)
+			fmt.Print("Enter if the employee is full-time (1-yes, 0-no): ")
+			fmt.Scanln(&fullTime)
+			if fullTime == 1 {
+				var monthlySalary float64
+				fmt.Print("Enter Monthly Salary: ")
+				fmt.Scanln(&monthlySalary)
+				employee := FullTimeEmployee{Id: id, Name: name, MonthlySalary: monthlySalary}
+				err := company.AddEmployee(id, employee)
+				if err != nil {
+					fmt.Println("Error:", err)
+				}
+			} else {
+				var hourlyRate, hoursWorked float64
+				fmt.Print("Enter Hourly Rate: ")
+				fmt.Scanln(&hourlyRate)
+				fmt.Print("Enter Hours Worked: ")
+				fmt.Scanln(&hoursWorked)
+				employee := PartTimeEmployee{Id: id, Name: name, HourlyRate: hourlyRate, HoursWorked: hoursWorked}
+				err := company.AddEmployee(id, employee)
+				if err != nil {
+					fmt.Println("Error:", err)
+				}
+			}
+		case 2:
+			var id uint64
+			fmt.Print("Enter Employee ID to remove: ")
+			fmt.Scanln(&id)
+			err := company.RemoveEmployee(id)
+			if err != nil {
+				fmt.Println("Error:", err)
+			}
+		case 3:
+			employees := company.ListEmployees()
+			for _, employee := range employees {
+				fmt.Println(employee.GetDetails())
+			}
+		case 0:
+			fmt.Println("Exiting...")
+			return
+		default:
+			fmt.Println("Invalid input")
+		}
+	}
+}
