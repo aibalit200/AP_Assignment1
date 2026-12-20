@@ -1,3 +1,5 @@
-- I used WindSurf VS code autocomplete it helped me with prints
+- I used WindSurf VS code autocomplete it helped me with prints, and gazillion ifs for error handling
 - I used Qwen to debug scan in library
 - I asked Qwen because i didnt know how to print shape type in shapes
+- I used Qwen to debug company input
+- I consoled with Qwen on making the seperate script for often used parts of code, and it conviced me that i shouldnt

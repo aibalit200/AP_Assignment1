@@ -53,16 +53,28 @@ func (account *BankAccount) PrintHistory() {
 }
 
 func BankMenu() {
-	var account BankAccount
+	account := &BankAccount{
+		AccountNumber: "1",
+		HolderName:    "aibalit200",
+		Balance:       0.1,
+	}
 	for {
-		fmt.Println("\nBank Menu: 1.Deposit; 2.Withdraw; 3.Get Balance; 4.Print History; 0.Exit.")
+		fmt.Println("\nBank Menu: \n1.Deposit; \n2.Withdraw; \n3.Get Balance; \n4.Print History; \n0.Exit.")
 		var input int
-		fmt.Scanln(&input)
+		if _, err := fmt.Scanln(&input); err != nil {
+			fmt.Println("Invalid input")
+			continue
+		}
 		switch input {
 		case 1:
 			var amount float64
 			fmt.Print("Enter deposit amount: ")
-			fmt.Scanln(&amount)
+			if _, err := fmt.Scanln(&amount); err != nil {
+				fmt.Println("Invalid amount")
+				var clear string
+				fmt.Scanln(&clear)
+				continue
+			}
 			err := account.Deposit(amount)
 			if err != nil {
 				fmt.Println("Error:", err)
@@ -70,7 +82,12 @@ func BankMenu() {
 		case 2:
 			var amount float64
 			fmt.Print("Enter withdrawal amount: ")
-			fmt.Scanln(&amount)
+			if _, err := fmt.Scanln(&amount); err != nil {
+				fmt.Println("Invalid amount")
+				var clear string
+				fmt.Scanln(&clear)
+				continue
+			}
 			err := account.Withdraw(amount)
 			if err != nil {
 				fmt.Println("Error:", err)

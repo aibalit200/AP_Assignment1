@@ -59,18 +59,16 @@ func (c *Company) RemoveEmployee(id uint64) error {
 	return nil
 }
 
-func (c *Company) ListEmployees() []Employee {
-	employeeList := []Employee{}
+func (c *Company) ListEmployees() {
 	for _, employee := range c.employees {
-		employeeList = append(employeeList, employee)
+		fmt.Println(employee.GetDetails())
 	}
-	return employeeList
 }
 
 func CompanyMenu() {
 	company := NewCompany()
 	for {
-		fmt.Println("\nCompany Menu: 1.Add Employee; 2.Remove Employee; 3.List Employees; 0.Exit.")
+		fmt.Println("\nCompany Menu: \n1.Add Employee; \n2.Remove Employee; \n3.List Employees; \n0.Exit.")
 		var input int
 		fmt.Print("Enter your choice: ")
 		fmt.Scanln(&input)
@@ -82,23 +80,37 @@ func CompanyMenu() {
 			fmt.Print("Enter Employee ID: ")
 			if _, err := fmt.Scanln(&id); err != nil {
 				fmt.Println("Invalid ID")
+				var clear string
+				fmt.Scanln(&clear)
 				continue
 			}
 			fmt.Print("Enter Employee Name: ")
 			if _, err := fmt.Scanln(&name); err != nil {
 				fmt.Println("Invalid name")
+				var clear string
+				fmt.Scanln(&clear)
 				continue
 			}
-			fmt.Print("Enter if the employee is full-time (1-yes, 0-no): ")
-			if _, err := fmt.Scanln(&fullTime); err != nil {
-				fmt.Println("Invalid choice")
-				continue
-			}
+			for {
+				fmt.Print("Enter if the employee is full-time (1-yes, 0-no): ")
+				if _, err := fmt.Scanln(&fullTime); err != nil {
+					fmt.Println("Invalid input")
+					var clear string
+					fmt.Scanln(&clear)
+					continue
+				}
+				if fullTime == 0 || fullTime == 1 {
+					break
+				}
+				fmt.Println("pls enter 0 or 1 only")
+			} // i asked ai how to handle things like this
 			if fullTime == 1 {
 				var monthlySalary float64
 				fmt.Print("Enter Monthly Salary: ")
 				if _, err := fmt.Scanln(&monthlySalary); err != nil {
 					fmt.Println("Invalid salary")
+					var clear string
+					fmt.Scanln(&clear)
 					continue
 				}
 				employee := FullTimeEmployee{Id: id, Name: name, MonthlySalary: monthlySalary}
@@ -111,6 +123,8 @@ func CompanyMenu() {
 				fmt.Print("Enter Hourly Rate: ")
 				if _, err := fmt.Scanln(&hourlyRate); err != nil {
 					fmt.Println("Invalid hourly rate")
+					var clear string
+					fmt.Scanln(&clear)
 					continue
 				}
 				fmt.Print("Enter Hours Worked: ")
@@ -127,16 +141,16 @@ func CompanyMenu() {
 		case 2:
 			var id uint64
 			fmt.Print("Enter Employee ID to remove: ")
-			fmt.Scanln(&id)
+			if _, err := fmt.Scanln(&id); err != nil {
+				fmt.Println("Invalid ID")
+				continue
+			}
 			err := company.RemoveEmployee(id)
 			if err != nil {
 				fmt.Println("Error:", err)
 			}
 		case 3:
-			employees := company.ListEmployees()
-			for _, employee := range employees {
-				fmt.Println(employee.GetDetails())
-			}
+			company.ListEmployees()
 		case 0:
 			fmt.Println("Exiting...")
 			return

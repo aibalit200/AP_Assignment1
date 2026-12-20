@@ -11,8 +11,14 @@ import (
 
 func main() {
 	for {
-		fmt.Println("1.to run the library menu; \n2.to run the shape menu; \n3.to run the company menu; \n4.to run the bank menu; \n0.to exit")
+		fmt.Println("\nMain menu: \n1.Library; \n2.Shapes; \n3.Company; \n4.Bank; \n0.Exit.")
 		var input int
+		if _, err := fmt.Scanln(&input); err != nil {
+			fmt.Println("Invalid input")
+			var clear string
+			fmt.Scanln(&clear)
+			continue
+		}
 		fmt.Scanln(&input)
 		switch input {
 		case 1:

@@ -33,7 +33,7 @@ func (lib *Library) AddBook(book Book) error {
 func (lib *Library) BorrowBook(id string) error {
 	book, exists := lib.books[id]
 	if !exists {
-		return errors.New("book doesnt exists")
+		return errors.New("book does not exist")
 	}
 	if book.IsBorrowed {
 		return errors.New("book is already borrowed")
@@ -46,10 +46,10 @@ func (lib *Library) BorrowBook(id string) error {
 func (lib *Library) ReturnBook(id string) error {
 	book, exists := lib.books[id]
 	if !exists {
-		return errors.New("book doesnt exists")
+		return errors.New("book does not exist")
 	}
 	if !book.IsBorrowed {
-		return errors.New("book isnt borrowed")
+		return errors.New("book is not borrowed")
 	}
 	book.IsBorrowed = false
 	lib.books[id] = book
@@ -69,20 +69,36 @@ func (lib *Library) ListAvailableBooks() []Book {
 func LibraryMenu() {
 	lib := NewLibrary()
 	for {
-		fmt.Println("\nLibrary Menu: 1.Add Book; 2.Borrow Book; 3.Return Book; 4.List Available Books; 0.Exit.")
-
+		fmt.Println("\nLibrary Menu: \n1.Add Book; \n2.Borrow Book; \n3.Return Book; \n4.List Available Books; \n0.Exit.")
 		var input int
-		fmt.Scanln(&input)
+		if _, err := fmt.Scanln(&input); err != nil {
+			fmt.Println("Invalid input")
+			continue
+		}
 		var id, title, author string
-
 		switch input {
 		case 1:
 			fmt.Println("Enter book ID: ")
-			fmt.Scanln(&id)
+			if _, err := fmt.Scanln(&id); err != nil {
+				fmt.Println("Invalid ID")
+				var clear string
+				fmt.Scanln(&clear)
+				continue
+			}
 			fmt.Println("Enter book title(without spaces pls): ")
-			fmt.Scanln(&title)
+			if _, err := fmt.Scanln(&title); err != nil {
+				fmt.Println("Invalid title")
+				var clear string
+				fmt.Scanln(&clear)
+				continue
+			}
 			fmt.Println("Enter book author(without spaces pls): ")
-			fmt.Scanln(&author)
+			if _, err := fmt.Scanln(&author); err != nil {
+				fmt.Println("Invalid author")
+				var clear string
+				fmt.Scanln(&clear)
+				continue
+			}
 			if err := lib.AddBook(Book{id, title, author, false}); err != nil {
 				fmt.Println("Error adding book:", err)
 			} else {
@@ -90,7 +106,12 @@ func LibraryMenu() {
 			}
 		case 2:
 			fmt.Println("Enter book ID to borrow: ")
-			fmt.Scanln(&id)
+			if _, err := fmt.Scanln(&id); err != nil {
+				fmt.Println("Invalid ID")
+				var clear string
+				fmt.Scanln(&clear)
+				continue
+			}
 			if err := lib.BorrowBook(id); err != nil {
 				fmt.Println("Error borrowing book:", err)
 			} else {
@@ -98,7 +119,12 @@ func LibraryMenu() {
 			}
 		case 3:
 			fmt.Println("Enter book ID to return: ")
-			fmt.Scanln(&id)
+			if _, err := fmt.Scanln(&id); err != nil {
+				fmt.Println("Invalid ID")
+				var clear string
+				fmt.Scanln(&clear)
+				continue
+			}
 			if err := lib.ReturnBook(id); err != nil {
 				fmt.Println("Error returning book:", err)
 			} else {
