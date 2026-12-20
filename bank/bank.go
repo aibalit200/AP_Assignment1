@@ -63,6 +63,8 @@ func BankMenu() {
 		var input int
 		if _, err := fmt.Scanln(&input); err != nil {
 			fmt.Println("Invalid input")
+			var clear string
+			fmt.Scanln(&clear)
 			continue
 		}
 		switch input {

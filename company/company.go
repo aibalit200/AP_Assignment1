@@ -71,7 +71,12 @@ func CompanyMenu() {
 		fmt.Println("\nCompany Menu: \n1.Add Employee; \n2.Remove Employee; \n3.List Employees; \n0.Exit.")
 		var input int
 		fmt.Print("Enter your choice: ")
-		fmt.Scanln(&input)
+		if _, err := fmt.Scanln(&input); err != nil {
+			fmt.Println("Invalid input")
+			var clear string
+			fmt.Scanln(&clear)
+			continue
+		}
 		switch input {
 		case 1:
 			var id uint64

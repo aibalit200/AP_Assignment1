@@ -73,6 +73,8 @@ func LibraryMenu() {
 		var input int
 		if _, err := fmt.Scanln(&input); err != nil {
 			fmt.Println("Invalid input")
+			var clear string
+			fmt.Scanln(&clear)
 			continue
 		}
 		var id, title, author string

@@ -19,7 +19,6 @@ func main() {
 			fmt.Scanln(&clear)
 			continue
 		}
-		fmt.Scanln(&input)
 		switch input {
 		case 1:
 			library.LibraryMenu()
