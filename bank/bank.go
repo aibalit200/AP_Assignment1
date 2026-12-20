@@ -56,7 +56,7 @@ func BankMenu() {
 	account := &BankAccount{
 		AccountNumber: "1",
 		HolderName:    "aibalit200",
-		Balance:       0.1,
+		Balance:       0,
 	}
 	for {
 		fmt.Println("\nBank Menu: \n1.Deposit; \n2.Withdraw; \n3.Get Balance; \n4.Print History; \n0.Exit.")

@@ -3,3 +3,5 @@
 - I asked Qwen because i didnt know how to print shape type in shapes
 - I used Qwen to debug company input
 - I consoled with Qwen on making the seperate script for often used parts of code, and it conviced me that i shouldnt
+- I asked Qwen on how to clear my input buffer and handle incorrect input
+- I used Qwen to verbose what i wanted to write in READ_ME.md, DECISIONS.
